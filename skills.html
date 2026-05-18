@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skills</title>
+  </head>
+  <style>
+    :root {
+      --bg: #1e0f2a;
+      --text: #f8fafc;
+      --card: #301e3b;
+      --accent: rgba(137, 62, 229, 0.411);
+    }
+
+    .light {
+      --bg: #f8fafc;
+      --text: #1c0f2a;
+      --card: #f0f0f0;
+      --accent: rgba(132, 62, 229, 0.411);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    #loader {
+      position: fixed;
+      width: 100%;
+      height: 100vh;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #38bdf8;
+      border-top: 4px solid transparent;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      height: 80px;
+      background: var(--card);
+      position: sticky;
+      top: 0;
+    }
+
+    .logo-txt {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.3s;
+      font-size: 1rem;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #8538f8;
+    }
+
+    nav a.active {
+      border-bottom: 2px solid #8e38f8;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      width: 10%;
+    }
+
+    #themeToggle {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--text);
+      background: var(--text);
+      padding: 7px 10px;
+      border-radius: 10px;
+    }
+
+    /* HAMBURGER */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      width: 22px;
+      height: 2px;
+      background: var(--text);
+    }
+    /* SKILLS */
+    .skills {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px 30px;
+    }
+
+    .skills h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      opacity: 0.8;
+      margin-bottom: 30px;
+    }
+
+    .skills-container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .info {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .info span {
+      font-weight: 600;
+    }
+
+    .bar {
+      width: 100%;
+      height: 10px;
+      background: #334155;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .progress {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(to right, #8538f8, #8e38f8);
+      border-radius: 20px;
+      transition: width 1.5s ease;
+    }
+
+    /* BUTTONS */
+    .home-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      transform: translateY(30px);
+      animation: fadeUp 0.8s forwards;
+      animation-delay: 0.6s;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn.primary {
+      background: #8538f8;
+      color: #020617;
+    }
+
+    .btn.primary:hover {
+      background: #8e38f8;
+    }
+
+    .btn.outline {
+      border: 1px solid #8538f8;
+      color: #8538f8;
+    }
+
+    .btn.outline:hover {
+      background: #8538f8;
+      color: #020617;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav {
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: var(--card);
+        flex-direction: column;
+        width: 200px;
+        padding: 20px;
+        display: none;
+      }
+
+      nav.show {
+        display: flex;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+  </style>
+  <body>
+    <div id="loader">
+      <div class="spinner"></div>
+    </div>
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <h2 class="logo-txt">My Skills</h2>
+
+      <nav id="navLinks">
+        <a href="home.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="skills.html" class="active">Skills</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle">🌙</button>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SKILLS SECTION -->
+    <section class="skills">
+      <h1>My Skills</h1>
+      <p class="subtitle">
+        Tools I am familiar with as a Weaver and Fashion designer.
+      </p>
+
+      <div class="skills-container">
+        <div class="skill">
+          <div class="info">
+            <span>Welding</span>
+            <span>97%</span>
+          </div>
+          <div class="bar">
+            <div class="progress" data-level="97%"></div>
+          </div>
+        </div>
+
+        <div class="skill">
+          <div class="info">
+            <span>Designing</span>
+            <span>95%</span>
+          </div>
+          <div class="bar">
+            <div class="progress" data-level="95%"></div>
+          </div>
+        </div>
+
+        <div class="skill">
+          <div class="info">
+            <span>Reading</span>
+            <span>90%</span>
+          </div>
+          <div class="bar">
+            <div class="progress" data-level="90%"></div>
+          </div>
+        </div>
+
+        <div class="skill">
+          <div class="info">
+            <span>CorelDraw</span>
+            <span>97%</span>
+          </div>
+          <div class="bar">
+            <div class="progress" data-level="97%"></div>
+          </div>
+        </div>
+
+        <div class="skill">
+          <div class="info">
+            <span>Football Skills</span>
+            <span>75%</span>
+          </div>
+          <div class="bar">
+            <div class="progress" data-level="75%"></div>
+          </div>
+        </div>
+
+        <div class="skill">
+          <div class="info">
+            <span>Microsoft Softwares</span>
+            <span>85%</span>
+          </div>
+          <div class="bar">
+            <div class="progress" data-level="85%"></div>
+          </div>
+        </div>
+
+        <div class="skill">
+          <div class="info">
+            <span>Problem Solving</span>
+            <span>75%</span>
+          </div>
+          <div class="bar">
+            <div class="progress" data-level="75%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="home-buttons">
+        <a href="contact.html" class="btn primary">Contact me -></a>
+        <a href="contact.html" class="btn outline">Hire Me</a>
+      </div>
+    </section>
+
+    <script>
+      // HAMBURGER MENU
+      const hamburger = document.getElementById("hamburger");
+      const navLinks = document.getElementById("navLinks");
+
+      window.addEventListener("load", () => {
+        document.getElementById("loader").style.display = "none";
+      });
+      hamburger.addEventListener("click", () => {
+        navLinks.classList.toggle("show");
+      });
+
+      // THEME TOGGLE
+      const themeBtn = document.getElementById("themeToggle");
+      themeBtn.addEventListener("click", () => {
+        document.body.classList.toggle("light");
+      });
+
+      // SKILL BAR ANIMATION
+      const progressBars = document.querySelectorAll(".progress");
+
+      window.addEventListener("load", () => {
+        progressBars.forEach((bar) => {
+          bar.style.width = bar.dataset.level;
+        });
+      });
+    </script>
+  </body>
+</html>

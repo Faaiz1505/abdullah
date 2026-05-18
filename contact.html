@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Me</title>
+  </head>
+  <style>
+    :root {
+      --bg: #1e0f2a;
+      --text: #f8fafc;
+      --card: #301e3b;
+      --accent: rgb(117, 4, 255);
+      --shadow: rgba(189, 189, 189, 0.273);
+      --gray-text: #585858;
+    }
+
+    .light {
+      --bg: #f8fafc;
+      --text: #1c0f2a;
+      --card: #f0f0f0;
+      --accent: rgb(52, 8, 114);
+      --shadow: rgba(0, 0, 0, 0.32);
+      --gray-text: #858585;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      height: 80px;
+      background: var(--card);
+      position: sticky;
+      top: 0;
+    }
+
+    .logo-txt {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.3s;
+      font-size: 1rem;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #8538f8;
+    }
+
+    nav a.active {
+      border-bottom: 2px solid #8e38f8;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      width: 10%;
+    }
+
+    #themeToggle {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--text);
+      background: var(--text);
+      padding: 7px 10px;
+      border-radius: 10px;
+    }
+
+    /* HAMBURGER */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      width: 22px;
+      height: 2px;
+      background: var(--text);
+    }
+
+    /* CONTACT */
+    .contact {
+      width: 90%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin: auto;
+      padding: 60px 30px;
+    }
+
+    /* ===== CONNECT SECTION ===== */
+
+    .connect {
+      max-width: 500px;
+      margin: auto;
+    }
+
+    .connect-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    body.light .connect-title {
+      color: var(--accent);
+    }
+
+    .connect-text {
+      color: #5d11a9;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    body.light .connect-text {
+      color: #5b4769;
+    }
+
+    .connect-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .connect-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .connect-item i {
+      color: var(--accent); /* indigo-500 */
+      font-size: 1.1rem;
+    }
+
+    .connect-item:hover {
+      color: #7238f8;
+    }
+
+    body.light .connect-item {
+      color: var(--accent);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.9s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== CONNECT Form ===== */
+    .contact h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      opacity: 0.8;
+      margin-bottom: 40px;
+    }
+
+    .contact-form {
+      background: var(--card);
+      padding: 30px;
+      border-radius: 16px;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    .input-group input,
+    .input-group textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--gray-text);
+      background: transparent;
+      outline: none;
+      font-size: 0.95rem;
+      color: white;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      background: linear-gradient(to right, #7238f8, #8e38f8);
+      color: #000;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav {
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: var(--card);
+        flex-direction: column;
+        width: 200px;
+        padding: 20px;
+        display: none;
+      }
+
+      nav.show {
+        display: flex;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+  </style>
+  <body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <h2 class="logo-txt">Contact Section</h2>
+
+      <nav id="navLinks">
+        <a href="home.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="skills.html">Skills</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle">🌙</button>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact">
+      <div class="connect reveal">
+        <!-- ===== CONNECT SECTION ===== -->
+        <h3 class="connect-title">Let’s Connect</h3>
+
+        <p class="connect-text">
+          I’m open to Weaving Work roles, fashion Designing, and creative
+          collaborations. Feel free to reach out.
+        </p>
+
+        <div class="connect-list">
+          <a href="mailto:soeazy4us@gmail.com" class="connect-item">
+            soeazy4us@gmail.com
+          </a>
+
+          <div class="connect-item">
+            <span>Oyo, Nigeria</span>
+          </div>
+
+          <div class="connect-item">
+            <span>+2348148364115</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h1>Contact Me</h1>
+        <p class="subtitle">
+          Feel free to reach out for collaboration, questions, or opportunities.
+        </p>
+
+        <form id="contactForm" class="contact-form">
+          <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" id="name" placeholder="Your name" />
+          </div>
+
+          <div class="input-group">
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="example@email.com" />
+          </div>
+
+          <div class="input-group">
+            <label>Message</label>
+            <textarea
+              id="message"
+              rows="5"
+              placeholder="Write your message..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn">Send Message</button>
+        </form>
+      </div>
+    </section>
+
+    <script>
+      // HAMBURGER MENU
+      const hamburger = document.getElementById("hamburger");
+      const navLinks = document.getElementById("navLinks");
+
+      window.addEventListener("load", () => {
+        document.getElementById("loader").style.display = "none";
+      });
+
+      hamburger.addEventListener("click", () => {
+        navLinks.classList.toggle("show");
+      });
+
+      // THEME TOGGLE
+      const themeBtn = document.getElementById("themeToggle");
+      themeBtn.addEventListener("click", () => {
+        document.body.classList.toggle("light");
+      });
+
+      const reveals = document.querySelectorAll(".reveal");
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("show");
+            }
+          });
+        },
+        { threshold: 0.2 },
+      );
+
+      reveals.forEach((el) => observer.observe(el));
+
+      // FORM VALIDATION
+      const form = document.getElementById("contactForm");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const message = document.getElementById("message").value.trim();
+
+        if (!name || !email || !message) {
+          alert("Please fill in all fields.");
+          return;
+        }
+
+        if (!email.includes("@")) {
+          alert("Please enter a valid email address.");
+          return;
+        }
+
+        alert("Message sent successfully!");
+        form.reset();
+      });
+    </script>
+  </body>
+</html>
